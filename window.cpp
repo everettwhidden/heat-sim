@@ -2,6 +2,7 @@
 #define GLFW_INCLUDE_GLCOREARB
 #include <GLFW/glfw3.h>
 #include <iostream>
+#include <algorithm>
 
 int main() {
     if (!glfwInit()) {
@@ -24,9 +25,10 @@ int main() {
     glfwMakeContextCurrent(window);
 
     while (!glfwWindowShouldClose(window)) {
-        glClearColor(0.1, 0.2, 0.5, 1.0);
+        double seconds = glfwGetTime();
+        double t = std::min(seconds / 5.0, 1.0);
+        glClearColor(t, 0.0, 1 - t, 1.0);
         glClear(GL_COLOR_BUFFER_BIT);
-
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
