@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <iomanip>
+#include "heat.h"
+#include <utility>
 
 int main() {
     const int N = 5;
@@ -12,12 +14,8 @@ int main() {
     std::cout << std::fixed << std::setprecision(1);
 
     for (int s = 0; s < 10; s++) {
-        for (int i = 1; i < N-1; i++) {
-            for (int j = 1; j < N-1; j++) {
-                b[i][j] = a[i][j] + alpha * (a[i-1][j] + a[i+1][j] + a[i][j-1] + a[i][j+1] - 4*a[i][j]);
-            }
-        }
-        a = b;
+        step(a, b, alpha);
+        std::swap(a, b);
 
         for (int i = 0; i < N; i++) {
             for(int j = 0; j < N; j++) {
