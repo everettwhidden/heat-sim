@@ -23,7 +23,10 @@ uniform sampler2D plate;
 void main() {
     float T = texture(plate, uv).r;
     float t = (T - 20.0) / 80.0;
-    color = vec4(t, 0.0, 1.0 - t, 1.0);
+    float r = clamp(t * 3.0, 0.0, 1.0);
+    float g = clamp(t * 3.0 - 1.0, 0.0, 1.0);
+    float b = clamp(t * 3.0 - 2.0, 0.0, 1.0);
+    color = vec4(r, g, b, 1.0);
 }
 )";
 
@@ -77,11 +80,6 @@ int main() {
     glBindVertexArray(vao);
 
     std::vector<std::vector<double>> a(N, std::vector<double>(N, 20.0));
-    for (int i = N/2 - 20; i < N/2 + 20; i++) {
-        for (int j = N/2 - 20; j < N/2 + 20; j++) {
-            a[i][j] = 100.0;
-        }
-    }
     std::vector<std::vector<double>> b = a;
 
     std::vector<float> pixels(N * N);
@@ -94,8 +92,10 @@ int main() {
 
     
     while (!glfwWindowShouldClose(window)) {
+        bool heat = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
+        bool cool = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
 
-        if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+        if (heat || cool) {
             double x, y;
             glfwGetCursorPos(window, &x, &y);
 
@@ -105,7 +105,7 @@ int main() {
             for (int i = row - 5; i <= row + 5; i++) {
                 for (int j = col - 5; j <= col + 5; j++) {
                     if (i > 0 && i < N-1 && j > 0 && j < N-1) {
-                        a[i][j] = 100.0;
+                        a[i][j] = heat ? 100.0 : 0.0;
                     }
                 }
             }
