@@ -21,12 +21,14 @@ out vec4 color;
 uniform sampler2D plate;
 
 void main() {
+    
     float T = texture(plate, uv).r;
     float t = (T - 20.0) / 80.0;
     float r = clamp(t * 3.0, 0.0, 1.0);
     float g = clamp(t * 3.0 - 1.0, 0.0, 1.0);
     float b = clamp(t * 3.0 - 2.0, 0.0, 1.0);
-    color = vec4(r, g, b, 1.0);
+    float cold = clamp(t * -4.0, 0.0, 1.0);
+    color = vec4(r, g, b + cold, 1.0);
 }
 )";
 
