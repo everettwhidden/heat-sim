@@ -1,5 +1,6 @@
 heat
 main
+window
 *.dSYM/
 .DS_Store
 .vscode/

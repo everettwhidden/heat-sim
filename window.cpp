@@ -92,7 +92,24 @@ int main() {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
+    
     while (!glfwWindowShouldClose(window)) {
+
+        if (glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+            double x, y;
+            glfwGetCursorPos(window, &x, &y);
+
+            int col = x * N / 600;
+            int row = N-1 - y * N / 600;
+
+            for (int i = row - 5; i <= row + 5; i++) {
+                for (int j = col - 5; j <= col + 5; j++) {
+                    if (i > 0 && i < N-1 && j > 0 && j < N-1) {
+                        a[i][j] = 100.0;
+                    }
+                }
+            }
+        }
         for (int s = 0; s < 20; s++) {
             for (int i = 1; i < N-1; i++) {
                 for (int j = 1; j < N-1; j++) {
